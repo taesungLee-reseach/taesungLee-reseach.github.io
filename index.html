@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Taesung Lee | Research Portfolio</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="research-hero.css" rel="stylesheet"/>
+<script src="thumbnail-playback.js" defer></script>
+<link rel="stylesheet" href="assets/project-cards.css?v=c796944">
+<style>
+#research.section {
+  padding-block: 28px;
+}
+#research .research-interest-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+#research .research-interest-list > li {
+  padding: .3rem 1rem;
+  color: var(--dark);
+  font-size: .97rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+#research .research-interest-list > li + li {
+  border-inline-start: 1px solid var(--stroke);
+}
+@media (max-width: 600px) {
+  #research.section { padding-block: 24px; }
+  #research .research-interest-list { grid-template-columns: minmax(0, 1fr); }
+  #research .research-interest-list > li { padding: .4rem 0; text-align: left; }
+  #research .research-interest-list > li + li {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--stroke);
+  }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<div class="brand"><a href="#top">Taesung Lee</a></div>
+<nav aria-label="Main navigation" class="nav-links">
+<a href="#research">Research Interests</a><a href="#education">Education</a><a href="#experience">Work Experience</a>
+<a href="#projects">Projects</a><a href="#activities">Extracurricular Activities</a><a href="#awards">Honors &amp; Awards</a>
+
+</nav>
+</div>
+</header>
+<main class="main-content" id="top">
+<section class="section" id="about">
+<div class="container about-grid">
+<div class="about-text">
+<h1 class="name">Taesung Lee</h1>
+<p>I am interested in using machine learning to accelerate the modeling and simulation of next-generation memory devices and improve predictions of their electrical characteristics. For 3D DRAM, I am particularly interested in developing data-efficient models that generalize across device structures and operating conditions using limited data from TCAD simulations and experiments.</p>
+<p>I received my B.S. in Physics from <a href="https://www.dongguk.edu/" rel="noopener noreferrer" target="_blank">Dongguk University</a> in 2024. From 2024 to 2026, I served as a commissioned officer in the Republic of Korea Army.</p>
+<p class="about-links"><a href="assets/Taesung_Lee_CV.pdf">CV</a><span aria-hidden="true">·</span><a href="mailto:aeteel00@gmail.com">Email</a><span aria-hidden="true">·</span><a href="https://github.com/taesungLee-reseach">GitHub</a></p>
+</div>
+<div class="about-photo"><div class="photo-circle"><img alt="Portrait of Taesung Lee" src="assets/taesung-lee-portrait.jpg"/></div></div>
+</div>
+</section>
+<section class="section section-alt" id="research"><div class="container"><h2>Research Interests</h2>
+<ul class="plain-list research-interest-list">
+<li>Semiconductor 3D DRAM</li>
+<li>Semiconductor Device Modeling</li>
+<li>Machine Learning</li>
+</ul>
+</div></section>
+<section class="section" id="education"><div class="container"><h2>Education</h2>
+<ul class="education-list">
+<li><img alt="Dongguk University emblem" class="edu-logo" src="assets/dongguk-university-logo.jpeg"/><div class="edu-info"><div class="edu-school">Dongguk University</div><div class="edu-details"><span class="edu-degree">B.S. in Physics · GPA: 3.92 / 4.5</span><span class="edu-year">Mar. 2020 – Feb. 2024</span></div></div></li>
+</ul>
+</div></section>
+<section class="section section-alt" id="experience"><div class="container"><h2>Work Experience</h2>
+<ul class="education-list">
+<li><img alt="Republic of Korea Army emblem" class="edu-logo edu-logo--army" src="assets/rok-army-emblem.png" width="184" height="192"/><div class="edu-info"><div class="edu-school">Republic of Korea Army</div><div class="edu-details"><span class="edu-degree">First Lieutenant · Personnel Officer (Battalion-level HR Administration)</span><span class="edu-year">Mar. 2025 – Jun. 2026</span></div><div class="edu-details"><span class="edu-degree">Second Lieutenant · Observation &amp; Communications Officer</span><span class="edu-year">Mar. 2024 – Mar. 2025</span></div></div></li>
+<li><img alt="Dongguk University emblem" class="edu-logo" src="assets/dongguk-university-logo.jpeg"/><div class="edu-info"><div class="edu-school">Dongguk University Science Gifted Education Center</div><div class="edu-details"><span class="edu-degree">Teaching Assistant · Advanced Physics Program for Middle School Students</span><span class="edu-year">Mar. 2021 – Nov. 2021</span></div></div></li>
+</ul>
+</div></section>
+<section class="section" id="projects"><div class="container"><h2>Projects</h2>
+<ol class="pub-list">
+<li class="pub-item">
+  <a class="pub-thumb pub-thumb--odang" href="projects/object-detection/index.html#demo" aria-label="View the ODANG simulator demo">
+    <video class="project-loop" autoplay muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+           width="640" height="226" aria-hidden="true" poster="assets/odang-thumb.webp">
+      <source src="assets/odang-thumb.mp4" type="video/mp4"/>
+    </video>
+  </a>
+  <div class="pub-body">
+    <span class="pub-tag">Army Signal School · Jun. 2025</span>
+    <h3 class="pub-title"><a href="projects/object-detection/index.html" lang="en" title="ODANG: Occluded-tank Detection Auto-fire &amp; Navigation System">ODANG: Occluded-tank Detection Auto-fire &amp; Navigation System</a></h3>
+    <p class="pub-authors"><span class="author-name"><strong>Taesung Lee</strong> (Team Lead)</span>, <span class="author-name">Yong-yun Ham</span>, <span class="author-name">Jin-ok Baek</span>, <span class="author-name">Ho-yong Lee</span>, <span class="author-name">Mi-su Kim</span></p>
+    <p class="pub-venue">YOLOv8s fine-tuning · Waypoint navigation · Automated aiming &amp; firing · Simulation</p>
+   <p class="pub-links">
+  <a href="projects/object-detection/index.html">Project page</a>
+  <span aria-hidden="true">·</span>
+  <span class="pub-paper-disabled" role="link" aria-disabled="true">Paper</span>
+  <span aria-hidden="true">·</span>
+  <a href="https://github.com/taesungLee-reseach/ODANG-project">GitHub</a>
+</p>
+  </div>
+</li>
+<li class="pub-item" id="project-photolithography-vo2">
+  <a class="pub-thumb" href="projects/photolithography-vo2/index.html#overview" aria-label="View the VO₂ research project">
+    <img src="projects/photolithography-vo2/media/iv-curves-thumbnail-enlarged.svg" width="672" height="420" loading="lazy" decoding="async" alt="Measured VO₂ current–voltage curves at 30 °C and 60 °C, shown side by side">
+  </a>
+  <div class="pub-body">
+    <span class="pub-tag">Undergraduate Research · <time datetime="2023-10-13">Oct. 13, 2023</time></span>
+    <h3 class="pub-title"><a href="projects/photolithography-vo2/index.html" lang="en" title="Fabrication and Electrical Characterization of a VO₂ Metal–Insulator Transition Device">Fabrication and Electrical Characterization of a VO₂ Metal–Insulator Transition Device</a></h3>
+    <p class="pub-authors"><span class="author-name"><strong>Taesung Lee</strong></span></p>
+    <p class="pub-venue">Photolithography · Optical image analysis · VO₂ electrical characterization</p>
+    <p class="pub-links"><a href="projects/photolithography-vo2/index.html">Project page</a><span aria-hidden="true">·</span><a href="assets/papers/vo2/index.html" target="_blank" rel="noopener">Paper</a></p>
+  </div>
+</li>
+<li class="pub-item">
+  <a class="pub-thumb pub-thumb--cvnn" href="projects/complex-valued-nn/index.html#network-overview-title" aria-label="Explore the CVNN research overview">
+    <img src="assets/cvnn-overview-thumb.svg" width="360" height="225" loading="lazy" decoding="async" alt="Animated overview of the bird-call and MNIST experiments, complex activations, and reverse queries"/>
+  </a>
+  <div class="pub-body">
+    <span class="pub-tag">Undergraduate Research · 2023</span>
+    <h3 class="pub-title"><a href="projects/complex-valued-nn/index.html" lang="en" title="Characteristics and Potential Applications of Complex-Valued Neural Networks">Characteristics and Potential Applications of Complex-Valued Neural Networks</a></h3>
+    <p class="pub-authors"><span class="author-name"><strong>Taesung Lee</strong> (Team Lead)</span>, <span class="author-name">Sang-min Lee</span>, <span class="author-name">Sang-hun Lee</span>, <span class="author-name">Jang-woo Choi</span>, <span class="author-name">Prof. Bogeun Gwak (Advisor)</span></p>
+    <p class="pub-venue">NumPy implementation · CVNN vs. RVNN · MNIST &amp; Fourier-transformed bird sounds</p>
+    <p class="pub-links"><a href="projects/complex-valued-nn/index.html">Project page</a><span aria-hidden="true">·</span><a href="assets/papers/cvnn.pdf" target="_blank" rel="noopener">Paper</a><span aria-hidden="true">·</span><a href="https://github.com/taesungLee-reseach/Learning-Characteristics-of-CVNN">Github</a></p>
+  </div>
+</li>
+</ol>
+</div></section>
+<section class="section section-alt" id="activities"><div class="container"><h2>Extracurricular Activities</h2>
+<ul class="record-list">
+    <li class="record-row">
+      <span class="club-mark club-mark--lodestar"><img src="assets/clubs/lodestar.webp" width="60" height="60" loading="lazy" decoding="async" alt=""></span>
+      <div class="record-heading"><h3>Lodestar</h3><span class="record-affiliation">Physics Academic Society of DGU</span></div>
+      <span class="record-date">2021–2023</span>
+      <p class="record-detail">Study Group Leader; facilitated peer discussions on physics.</p>
+    </li>
+    <li class="record-row">
+      <span class="club-mark club-mark--ramyun-ttang"><img src="assets/clubs/ramyun-ttang.webp" width="60" height="60" loading="lazy" decoding="async" alt=""></span>
+      <div class="record-heading"><h3>Ramyun-ttang</h3><span class="record-affiliation">Rock Band of the College of Science, DGU</span></div>
+      <span class="record-date">2022–2023</span>
+      <p class="record-detail">Vice President (Jan.–Dec. 2023); vocals, keyboard, and guitar.</p>
+    </li>
+    <li class="record-row">
+      <span class="club-mark club-mark--mungge-gureum"><img src="assets/clubs/mungge-gureum.webp" width="60" height="60" loading="lazy" decoding="async" alt=""></span>
+      <div class="record-heading"><h3 lang="ko">뭉게구름</h3><span class="record-affiliation">Original Music Club</span></div>
+      <span class="record-date">2021–2023</span>
+      <p class="record-detail">Technical Team Lead. Managed sound equipment maintenance and setup, and contributed original compositions, vocals, and keyboards across four regular concerts.</p>
+    </li>
+    <li class="record-row">
+      <span class="club-mark club-mark--ajax"><img src="assets/clubs/ajax.webp" width="60" height="60" loading="lazy" decoding="async" alt=""></span>
+      <div class="record-heading"><h3>Ajax</h3><span class="record-affiliation">Central Hip-Hop Club of DGU</span></div>
+      <span class="record-date">2020–2021</span>
+      <p class="record-detail">Co-Producer &amp; Vocalist; created and performed original tracks.</p>
+    </li>
+</ul>
+</div></section>
+<section class="section" id="awards"><div class="container"><h2>Honors &amp; Awards</h2>
+<ul class="record-list">
+    <li class="record-row">
+      <h3 class="record-heading">Chairperson’s Award</h3>
+      <span class="record-date">Jun. 2025</span>
+      <p class="record-detail">한국국방기술학회 (KIDET), for the tank detection and autonomous system project.</p>
+    </li>
+    <li class="record-row">
+      <h3 class="record-heading">Top Academic Performance Award</h3>
+      <span class="record-date">Jun. 2025</span>
+      <p class="record-detail">Commandant's Award (Brigadier General), ROK Army Signal School</p>
+    </li>
+    <li class="record-row">
+      <h3 class="record-heading">Encouragement Award</h3>
+      <span class="record-date">Nov. 2023</span>
+      <p class="record-detail">Dongguk University Undergraduate Research Project Competition (CVNN project).</p>
+    </li>
+    <li class="record-row">
+      <h3 class="record-heading">Dongguk Talent Development Scholarship</h3>
+      <span class="record-date">2023</span>
+      <p class="record-detail">Excellence category.</p>
+    </li>
+    <li class="record-row">
+      <h3 class="record-heading">Academic Excellence Awards</h3>
+      <span class="record-date">2020–2022</span>
+      <p class="record-detail">Four semesters (Spring/Fall 2020, Spring 2021, Spring 2022).</p>
+    </li>
+</ul>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><span>© 2026 Taesung Lee</span></div></footer>
+</body></html>

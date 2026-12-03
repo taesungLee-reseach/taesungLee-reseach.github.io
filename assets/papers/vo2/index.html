@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VO₂ Device Fabrication and Electrical Characterization — Paper</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:14px system-ui,sans-serif;background:#f5f5f5;color:#242424}.toolbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.65rem 1rem;background:white;border-bottom:1px solid #ddd}.toolbar a{color:#235a82}.toolbar a[hidden]{display:none}#status{flex:1;min-width:10rem}iframe{border:0;flex:1;width:100%;min-height:0}#error{padding:1rem} 
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="../../../index.html#projects">Portfolio</a><span id="status" role="status">Loading original PDF…</span><a id="open" hidden target="_blank" rel="noopener">Open PDF</a><a id="download" hidden download="VO2-device-fabrication-and-electrical-characterization.pdf">Download PDF</a></div>
+<iframe id="pdf" title="Original VO₂ research paper"></iframe>
+<p id="error" hidden>The PDF could not be loaded. Please refresh to retry.</p>
+<script>
+(async()=>{
+ const status=document.getElementById('status');
+ try {
+  const parts=await Promise.all(Array.from({length:7},(_,i)=>fetch('part-'+String(i).padStart(2,'0')+'.bin').then(r=>{if(!r.ok)throw new Error('PDF data unavailable');return r.arrayBuffer()})));
+  const size=parts.reduce((n,p)=>n+p.byteLength,0);
+  if(size!==7402146)throw new Error('Unexpected PDF size');
+  const bytes=new Uint8Array(size);let offset=0;
+  for(const p of parts){bytes.set(new Uint8Array(p),offset);offset+=p.byteLength}
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hash!=='8591355e8e92ddc071a8eff24e4ca6a1c66d8b31b34bb4bff492e7046460a465')throw new Error('PDF integrity check failed');
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+  document.getElementById('pdf').src=url;
+  for(const id of ['open','download']){const a=document.getElementById(id);a.href=url;a.hidden=false}
+  status.textContent='VO₂ research paper · Original PDF';
+ }catch(e){status.textContent='Unable to load PDF';document.getElementById('error').hidden=false;}
+})();
+</script>
+</body>
+</html>

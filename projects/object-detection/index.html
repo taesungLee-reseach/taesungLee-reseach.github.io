@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ODANG은 2025 육군 AI 직무보수과정에서 이태성이 팀장을 맡은 전차 시뮬레이션 프로젝트다. 시연 장면과 시스템 구성도에서 영상 인식, 모의 동작, 자율 주행의 통합을 살펴볼 수 있다.">
+  <meta name="theme-color" content="#ffffff">
+  <title>ODANG: Occluded-tank Detection Auto-fire &amp; Navigation System | 이태성</title>
+  <link rel="preload" href="fonts/noto-sans-kr-odang.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../complex-valued-nn/project.css">
+  <link rel="stylesheet" href="../complex-valued-nn/research-hero.css">
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="overview.css">
+  <script src="../complex-valued-nn/project-motion.js" defer></script>
+  <script src="project-demo.js" defer></script>
+</head>
+<body>
+  <header class="cvnn-header">
+    <div class="cvnn-shell cvnn-header-inner">
+      <a class="cvnn-home-link" href="../../index.html#projects" aria-label="이태성의 전체 프로젝트">이태성</a>
+      <nav class="cvnn-nav" aria-label="빠른 이동">
+        <a href="#demo">시연</a>
+        <a href="#approach">시스템 개요</a>
+        <a href="#contribution">기여</a>
+        <a href="#research">시스템 한계</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="cvnn-hero research-hero" aria-labelledby="cvnn-project-title">
+      <div class="cvnn-shell research-hero-inner">
+        <header class="research-heading">
+          <h1 id="cvnn-project-title" lang="en">ODANG: <span class="hero-expansion"><span>Occluded-tank Detection</span> <span>Auto-fire &amp; Navigation System</span></span></h1>
+          <p class="hero-title-ko">가려진 전차 자동사격 및 자율 주행 시스템</p>
+          <p class="research-context"><span><strong>2025</strong> 육군 AI 직무보수과정(중급)</span></p>
+          <p class="project-byline">
+            <span class="author-name"><strong>이태성</strong>(팀장)</span>, <span class="author-name">함용윤</span>, <span class="author-name">백진옥</span>, <span class="author-name">이호용</span>, <span class="author-name">김미수</span>
+            <strong class="project-awards"><span>한국국방기술학회(KIDET) 이사장상,</span> <span>교육성적 최우수상(육군정보통신학교장)</span></strong>
+          </p>
+        </header>
+        <figure id="demo" class="demo-figure" data-demo aria-label="ODANG 시연 영상과 예시 장면">
+          <div class="scene-choices" role="group" aria-label="시연 예시 선택" hidden>
+            <button type="button" data-scene-choice="opening" aria-controls="demo-screen" aria-pressed="false">장거리 탐지 예시</button>
+            <button type="button" data-scene-choice="detail" aria-controls="demo-screen" aria-pressed="false">전차 탐지 예시</button>
+            <button type="button" data-scene-choice="finale" aria-controls="demo-screen" aria-pressed="false">자동사격 예시</button>
+          </div>
+          <noscript><p class="still-links"><a href="../../assets/tank-simulator-demo.mp4">시연 영상</a> · <a href="figures/readme-occlusion-result.webp">장거리 탐지 예시</a> · <a href="figures/occluded-tank-demo.webp">전차 탐지 예시</a> · <a href="figures/detection-observation-finale.webp">자동사격 예시</a></p></noscript>
+          <div class="demo-stage" id="demo-screen">
+            <img class="demo-still" data-scene-panel="opening" src="figures/readme-occlusion-result.webp" width="1120" height="370" fetchpriority="high" alt="원경에서 바위와 수목 사이의 두 전차에 각각 표시된 enemy 상자">
+            <img class="demo-detail" data-scene-panel="detail" src="figures/occluded-tank-demo.webp" width="512" height="181" alt="왼쪽 바위가 전차 일부를 가린 장면. 검은 상자가 바위 뒤로 드러난 전차를 둘러싸고 차체 위에 enemy가 표시되어 있다." hidden>
+            <img class="demo-finale" data-scene-panel="finale" src="figures/detection-observation-finale.webp" width="480" height="170" alt="모의 발사 직후 같은 지형에서 보이는 섬광과 연기" hidden>
+            <video class="demo-video" width="640" height="226" muted playsinline controls preload="none" poster="figures/detection-observation-poster.webp" aria-label="Tank Challenge 2.0 시뮬레이션 시연" hidden>
+              <source src="../../assets/tank-simulator-demo.mp4" type="video/mp4">
+              <source src="figures/simulator-demo.webm" type="video/webm">
+            </video>
+          </div>
+          <figcaption class="demo-toolbar">
+            <div class="demo-caption" aria-live="polite" aria-atomic="true">
+              <p id="caption-opening" data-demo-caption="opening">멀리 보이는 두 전차에 각각 <span lang="en">enemy</span> 탐지 상자가 표시된다.</p>
+              <p id="caption-detail" data-demo-caption="detail" hidden>바위에 일부 가려진 전차 위에 <span lang="en">enemy</span> 탐지 상자가 표시된다.</p>
+              <p id="caption-finale" data-demo-caption="finale" hidden>시뮬레이터에서 모의 발사 직후 섬광과 연기가 보인다.</p>
+              <p id="caption-motion" data-demo-caption="motion" data-start="0" hidden>화면이 움직이면서 바위 사이로 두 전차가 보인다.</p>
+              <p id="caption-motion-detail" data-demo-caption="motion-detail" data-start="5.17" hidden>근경에서 바위 뒤로 전차의 포탑과 차체가 드러난다.</p>
+              <p id="caption-motion-finale" data-demo-caption="motion-finale" data-start="8" hidden>모의 발사 직후 섬광에 이어 연기가 퍼진다.</p>
+            </div>
+            <button class="demo-toggle" type="button" aria-controls="demo-screen" hidden>시연 재생</button>
+          </figcaption>
+        </figure>
+        <section class="project-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">프로젝트 요약</h2>
+          <p>시뮬레이터에서 가려진 전차를 탐지하고 자동 사격과 자율 주행을 수행하는 시스템을 구현하였다.</p>
+        </section>
+      </div>
+    </section>
+
+    <div class="reading-layout">
+      <nav class="cvnn-contents project-contents" id="contents" aria-labelledby="cvnn-contents-title">
+        <h2 id="cvnn-contents-title">목차</h2>
+        <ol class="cvnn-contents-list">
+          <li><a href="#approach"><span>시스템 개요</span><strong>자동 사격과 자율 주행의 통합 설계</strong></a></li>
+          <li><a href="#development"><span>탐지 모델 파인튜닝</span></a></li>
+          <li><a href="#simulation"><span>탄착 거리 측정</span></a></li>
+          <li><a href="#evaluation-map"><span>자동 사격 자율주행 통합 구현</span></a></li>
+          <li><a href="#contribution"><span>기여</span><strong>시스템 통합과 공동 모델 실험</strong></a></li>
+          <li><a href="#research"><span>시스템 한계</span></a></li>
+        </ol>
+      </nav>
+      <article class="project-body" aria-label="프로젝트 본문">
+        <section class="cvnn-section" id="approach" aria-labelledby="exchange-title">
+          <header id="occlusion-approach-title" data-cvnn-reveal>
+            <p class="cvnn-eyebrow">시스템 개요</p>
+            <h2 id="exchange-title" lang="en">Method</h2>
+          </header>
+          <figure class="overview-figure" id="project-overview" aria-labelledby="exchange-title">
+            <div class="exchange-map">
+              <div class="endpoint simulator-endpoint">
+                <img src="figures/simulator-environment.webp" width="760" height="414" loading="lazy" alt="Tank Challenge 2.0 시뮬레이션 지형">
+                <strong lang="en">Tank Challenge 2.0</strong><span>시뮬레이터</span>
+              </div>
+              <div class="exchange-rails">
+                <div class="rail"><span>영상 · 상태 · 결과</span><i class="track" aria-hidden="true"><b></b></i></div>
+                <div class="rail return"><span>검출 · 동작 응답</span><i class="track" aria-hidden="true"><b></b></i></div>
+              </div>
+              <div class="endpoint odang-endpoint">
+                <header class="odang-app-heading">
+                  <svg class="endpoint-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="4"/><path d="M4 14h32m-25 8 4 4-4 4m9 0h7"/><circle cx="9" cy="10" r="1"/></svg>
+                  <div><strong lang="en">ODANG</strong><span>Flask 애플리케이션</span></div>
+                </header>
+                <ol class="method-flow" aria-label="ODANG의 관측·동작·피드백 흐름">
+                  <li><strong>관측 입력</strong><span>카메라 영상 수신<br>차량 위치·자세 수신</span><i aria-hidden="true"></i></li>
+                  <li><strong>인식·상태 갱신</strong><span>YOLOv8s 영상 검출<br>차량 관측 갱신</span><i aria-hidden="true"></i></li>
+                  <li><strong>모의 동작 응답</strong><span>시뮬레이터에 주행 또는<br>모의 사격 동작 반환</span><i aria-hidden="true"></i></li>
+                  <li><strong>결과 피드백</strong><span>모의 명중 여부 수신<br>다음 관측으로 연결</span></li>
+                </ol>
+              </div>
+            </div>
+            <figcaption class="diagram-note">영상, 차량 상태, 모의 사격 결과는 각각 별도 HTTP 요청으로 들어온다. ODANG은 영상 요청에는 검출 상자를, 동작 요청에는 현재 임무 상태에 맞는 응답을 반환한다.</figcaption>
+          </figure>
+          <figure class="overview-figure" aria-labelledby="preparation-title">
+            <figcaption class="diagram-heading">
+              <h3 id="preparation-title">구현 과정</h3>
+            </figcaption>
+            <div class="prep-map">
+              <div class="prep-inputs">
+                <a class="prep-node" href="#development">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="20" height="18" rx="3"/><path d="M23 26H6a2 2 0 0 1-2-2V10m9 0h3m-3 0v3m10 3v2h-3"/></svg>
+                  <span><strong>탐지 모델 파인튜닝</strong><small>YOLOv8s · 영상 인식</small></span>
+                </a>
+                <a class="prep-node" href="#simulation">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M5 12h22m-15 0v15m4-10h6m-6 5h6"/></svg>
+                  <span><strong>탄착 거리 측정</strong><small>시뮬레이션 관측 기록</small></span>
+                </a>
+                <a class="prep-node" href="#navigation">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="24" r="3"/><circle cx="25" cy="8" r="3"/><path d="M7 21v-5a3 3 0 0 1 3-3h9a3 3 0 0 0 3-3V8"/></svg>
+                  <span><strong>자율 주행</strong><small>A* 알고리즘 기반 Waypoint 주행</small></span>
+                </a>
+              </div>
+              <div class="prep-join" aria-hidden="true">
+                <svg class="join-wide" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <g class="join-base"><path id="prep-line-a" pathLength="100" d="M0 15H36Q45 15 45 22V42Q45 50 55 50H98"/><path id="prep-line-b" pathLength="100" d="M0 50H98"/><path id="prep-line-c" pathLength="100" d="M0 85H36Q45 85 45 78V58Q45 50 55 50H98"/><path d="m92 48 6 2-6 2"/></g>
+                  <g class="join-pulse"><use href="#prep-line-a"/><use href="#prep-line-b"/><use href="#prep-line-c"/></g>
+                </svg>
+                <svg class="join-tall" viewBox="0 0 100 50" preserveAspectRatio="none">
+                  <g class="join-base"><path id="prep-down-a" pathLength="100" d="M16 0V15Q16 22 20 22H46Q50 22 50 28V48"/><path id="prep-down-b" pathLength="100" d="M50 0V48"/><path id="prep-down-c" pathLength="100" d="M84 0V15Q84 22 80 22H54Q50 22 50 28V48"/><path d="m48 43 2 5 2-5"/></g>
+                  <g class="join-pulse"><use href="#prep-down-a"/><use href="#prep-down-b"/><use href="#prep-down-c"/></g>
+                </svg>
+              </div>
+              <a href="#evaluation-map" class="prep-node prep-result">
+                <span class="diagram-brand" lang="en">ODANG</span>
+                <strong>자동 사격 자율주행 통합 구현</strong>
+                <small>인식 · 모의 동작 · 주행</small>
+              </a>
+            </div>
+          </figure>
+        </section>
+
+        <section class="cvnn-section" id="development" aria-labelledby="occlusion-development-title">
+          <header data-cvnn-reveal>
+            <p class="cvnn-eyebrow" lang="en">YOLOv8s</p>
+            <h2 id="occlusion-development-title">탐지 모델 파인튜닝</h2>
+            <p class="cvnn-intro">가려진 전차의 탐지 모델로 YOLOv8s를 선정하였다. 팀원 한 명과 사전학습 모델을 미세조정한 뒤 검증 mAP@50을 기준으로 후보를 선별하고, 별도 평가 맵에서 가림 장면의 탐지 결과를 비교하였다.</p>
+          </header>
+          <div class="occlusion-gallery" data-cvnn-reveal>
+            <section class="gallery-row" aria-labelledby="collection-scenes">
+              <h3 id="collection-scenes">데이터 수집 <span>다양한 지형과 가림 정도</span></h3>
+              <div class="scene-pair">
+                <figure class="source-figure">
+                  <button type="button" class="gallery-zoom" aria-label="탁 트인 풀밭에서 보이는 전차 확대" disabled>
+                    <img src="figures/occlusion-example-1.webp" width="360" height="240" loading="lazy" alt="풀밭에서 전차의 측면 전체가 드러난 장면">
+                  </button>
+                  <figcaption id="open-field-caption">풀밭에서 드러난 차체 측면</figcaption>
+                </figure>
+                <figure class="source-figure">
+                  <button type="button" class="gallery-zoom" aria-label="장벽에 차체 하부가 가려진 전차 확대" disabled>
+                    <img src="figures/occlusion-example-2.webp" width="360" height="240" loading="lazy" alt="앞쪽 장벽에 전차의 하부가 일부 가려진 장면">
+                  </button>
+                  <figcaption id="barrier-caption">장벽에 가려진 차체 하부</figcaption>
+                </figure>
+              </div>
+            </section>
+            <section class="gallery-row" aria-labelledby="selection-scenes">
+              <h3 id="selection-scenes">모델 선정 <span>탐지 결과의 정성 비교</span></h3>
+              <div class="scene-pair">
+                <figure class="source-figure">
+                  <button type="button" class="gallery-zoom" aria-label="실패 사례 확대 · 전차를 닮은 바위를 전차로 오인" disabled>
+                    <img src="figures/occlusion-example-3.webp" width="360" height="240" loading="lazy" alt="탐지 실패 사례. 모델의 bounding box가 전차를 닮은 앞쪽 바위에 표시된 장면">
+                  </button>
+                  <figcaption id="false-positive-caption"><strong class="result-failed">실패</strong> 전차를 닮은 바위를 전차로 오인</figcaption>
+                </figure>
+                <figure class="source-figure">
+                  <button type="button" class="gallery-zoom" aria-label="성공 사례 확대 · 바위에 가려진 전차 식별" disabled>
+                    <img src="figures/occlusion-example-4.webp" width="360" height="240" loading="lazy" alt="탐지 성공 사례. 바위에 일부 가려진 전차의 위치에 모델의 bounding box가 표시된 장면">
+                  </button>
+                  <figcaption id="identified-tank-caption"><strong class="result-detected">성공</strong> 바위에 가려진 전차 식별</figcaption>
+                </figure>
+              </div>
+            </section>
+          </div>
+          <dialog class="gallery-lightbox" aria-label="가림 장면 확대">
+            <button type="button" class="gallery-close">닫기</button>
+            <figure><div class="gallery-detail-image"></div><figcaption></figcaption></figure>
+          </dialog>
+          <div class="loss-block" data-cvnn-reveal>
+            <h3>선택 모델의 학습 과정</h3>
+            <p>조명, 지형, 가림 정도가 서로 다른 시뮬레이터 이미지를 수집하고 전차 위치를 라벨링하였다. YOLOv8s를 100 epoch 동안 학습하는 과정에서 bounding box 위치 손실, 분류 손실, DFL 손실은 모두 감소하는 경향을 보였다.</p>
+            <details class="cvnn-details loss-details">
+              <summary>YOLOv8s 학습 손실 곡선</summary>
+              <figure class="source-figure loss-figure">
+                <img src="figures/detector-loss.png" width="1589" height="1190" loading="lazy" alt="100 epoch 동안 bounding box 위치, 분류, DFL 손실이 변하는 추이">
+                <figcaption>학습 100에포크 동안의 위치 손실, 분류 손실, DFL 손실.</figcaption>
+              </figure>
+            </details>
+          </div>
+          <div class="model-results" id="evidence" data-cvnn-reveal>
+            <details class="cvnn-details metric-details">
+              <summary id="occlusion-evidence-title">YOLOv8s 검증 지표 · 이미지 349장</summary>
+              <table class="cvnn-mnist-table evaluation-table" aria-label="YOLOv8s 검증 결과">
+                <thead><tr><th scope="col">mAP@50</th><th scope="col">mAP@50–95</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+                <tbody><tr><td>81.54%</td><td>40.85%</td><td>91.89%</td><td>83.09%</td></tr></tbody>
+              </table>
+            </details>
+          </div>
+        </section>
+
+        <section class="cvnn-section" id="simulation" aria-labelledby="simulation-title">
+          <header data-cvnn-reveal>
+            <p class="cvnn-eyebrow">시뮬레이션 데이터</p>
+            <h2 id="simulation-title">탄착 거리 측정</h2>
+            <p class="cvnn-intro">시뮬레이터에서 154건의 관측값을 수집하였다. 선형회귀를 초기 후보로 검토한 뒤 스플라인, 신경망, 단순 앙상블의 예측 결과를 비교하였다. 통합 시뮬레이션에서는 실측표를 직접 조회하는 방식이 가장 안정적으로 동작해 최종 시스템에 채택하였다.</p>
+          </header>
+          <figure class="source-figure collection-figure" data-cvnn-reveal>
+            <video width="1280" height="720" autoplay muted loop playsinline controls preload="none" poster="figures/collection-wide.webp" aria-label="시뮬레이터에서 관측 데이터를 수집한 고정 시점 영상">
+              <source src="figures/collection-wide.webm" type="video/webm">
+              <source src="figures/collection-wide.mp4" type="video/mp4">
+            </video>
+            <figcaption>고정된 시점에서 촬영한 수집 영상. 관측이 진행되면서 왼쪽 아래의 전차에서 더 먼 곳에 연기가 나타난다.</figcaption>
+          </figure>
+          <h3 class="prediction-heading" id="ensemble-title">앙상블 예측값과 실측값</h3>
+          <figure class="source-figure prediction-figure" aria-labelledby="ensemble-title">
+            <img src="figures/ensemble-validation.webp" width="801" height="595" loading="lazy" alt="가로축은 실측값, 세로축은 앙상블 예측값이다. 녹색 점들이 두 값이 일치하는 대각선 주변에 분포한다.">
+            <figcaption>녹색 점은 각 관측의 실측값과 예측값을 나타낸다. 붉은 점선 위에서는 두 값이 일치한다. 앙상블의 결정계수(R²)는 0.9630이었다.</figcaption>
+          </figure>
+          <details class="cvnn-details experiment-plots">
+            <summary>학습 손실과 검증 결정계수</summary>
+            <div class="regression-plots">
+              <figure class="source-figure">
+                <img src="figures/regression-loss.webp" width="797" height="595" loading="lazy" alt="학습 손실과 검증 손실이 처음 몇 에포크 동안 급격히 감소한 뒤 낮은 범위에서 등락한다.">
+                <figcaption>에포크별 학습 손실과 검증 손실</figcaption>
+              </figure>
+              <figure class="source-figure">
+                <img src="figures/regression-validation.webp" width="793" height="595" loading="lazy" alt="검증 R²가 초반에 상승하고 중반의 일시적인 하락 뒤 회복한다.">
+                <figcaption>에포크별 검증 R²</figcaption>
+              </figure>
+            </div>
+          </details>
+        </section>
+
+        <section class="cvnn-section" id="evaluation-map" aria-labelledby="evaluation-map-title">
+          <header data-cvnn-reveal>
+            <p id="evaluation-map-label" class="cvnn-eyebrow" lang="en">ODANG</p>
+            <h2 id="evaluation-map-title">자동 사격 자율주행 통합 구현</h2>
+            <p class="cvnn-intro">ODANG은 영상 인식과 경로 탐색을 하나의 Flask 애플리케이션에 연결하고 요청 사이에 임무 상태를 유지한다. 팀은 같은 시뮬레이션 맵에서 전차 인식과 모의 동작, 차량 이동을 함께 시연했다.</p>
+          </header>
+          <figure class="overview-figure integration-figure" aria-labelledby="integration-title">
+            <figcaption class="diagram-heading">
+              <h3 id="integration-title">한 번의 시뮬레이션 갱신</h3>
+            </figcaption>
+            <ol class="integration-steps">
+              <li>
+                <h4>시뮬레이터 입력</h4>
+                <p>Tank Challenge 2.0이 카메라 영상과 차량의 현재 상태를 ODANG에 보낸다.</p>
+              </li>
+              <li>
+                <h4>ODANG의 기능 통합</h4>
+                <dl class="integration-roles">
+                  <div><dt>영상 인식</dt><dd>화면 속 전차의 탐지 결과</dd></div>
+                  <div><dt>모의 동작</dt><dd>포탑·포신 제어와 모의 사격</dd></div>
+                  <div id="navigation"><dt>자율 주행</dt><dd>A*로 고도 변화가 적은 경로를 찾고 격자점을 경유지로 변환해 순서대로 주행한다.</dd></div>
+                </dl>
+              </li>
+              <li>
+                <h4>상태 갱신과 피드백</h4>
+                <p>시뮬레이터가 응답을 장면에 반영한다. 새 차량 상태와 시뮬레이션 이벤트가 다음 관측으로 이어진다.</p>
+              </li>
+            </ol>
+          </figure>
+          <details class="cvnn-details" id="problem">
+            <summary id="occlusion-problem-title">시연 화면에서의 전차 탐지 결과</summary>
+            <figure class="source-figure output-figure">
+              <img src="figures/readme-occlusion-result.webp" width="1120" height="370" loading="lazy" alt="바위 뒤로 보이는 두 전차에 각각 표시된 모델의 bounding box">
+              <figcaption><span class="box-legend">모델의 bounding box</span> 바위에 일부 가려진 두 전차가 동일 프레임에서 개별적으로 검출되었다.</figcaption>
+            </figure>
+          </details>
+        </section>
+
+        <section class="cvnn-section" id="contribution" aria-labelledby="occlusion-contribution-title">
+          <header data-cvnn-reveal>
+            <p class="cvnn-eyebrow">기여</p>
+            <h2 id="occlusion-contribution-title">시스템 통합과 공동 모델 실험</h2>
+            <p class="cvnn-intro">1조 팀장으로서 시스템 설계와 통합을 담당하였으며, 탐지 모델 실험에는 데이터 수집부터 후보 모델의 비교 평가까지 직접 참여하였다.</p>
+          </header>
+          <dl class="role-list" data-cvnn-reveal>
+            <div><dt>설계·통합</dt><dd>팀원별 업무를 매일 조율하고 ODANG을 시뮬레이터와 연동하였다. 최종 발표에서는 통합 시스템을 시연하고 실험 결과를 보고하였다.</dd></div>
+            <div><dt>데이터 구축</dt><dd>관측 조건이 서로 다른 시뮬레이터 이미지를 직접 수집하고 각 이미지의 전차 위치를 라벨링하였다.</dd></div>
+            <div><dt>공동 모델 실험</dt><dd>팀원 한 명과 후보 모델을 미세조정한 뒤, 가림 장면에서 각 모델이 예측한 bounding box를 비교·검토하였다.</dd></div>
+          </dl>
+        </section>
+
+        <section class="cvnn-section research-section" id="research" aria-labelledby="occlusion-research-title">
+          <header data-cvnn-reveal>
+            <h2 id="occlusion-research-title">시스템 한계</h2>
+          </header>
+          <div class="research-flow">
+            <div class="research-step" id="system-limits-title">
+              <p id="project-observation-limit">모델의 bounding box는 각 프레임에서 검출한 전차의 2차원 위치를 나타낸다. 주행 중에는 카메라의 이동과 상대 전차의 움직임이 모두 화면상의 위치를 변화시키므로, 단일 프레임 검출만으로는 전차 간 3차원 상대 위치를 일관되게 추정하기 어렵다. 실제 시연에서도 조준각을 여러 차례 보정하였으며, 사전에 정한 규칙만으로는 예상하지 못한 상황 변화에 대응하는 데 한계가 있었다.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="cvnn-footer">
+    <div class="cvnn-shell cvnn-footer-inner">
+      <a class="cvnn-home-link" href="../../index.html#projects">전체 프로젝트</a>
+      <a href="#cvnn-project-title">맨 위로</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,183 @@
+.research-hero .research-heading h1 {
+  max-inline-size: 23em;
+  margin-inline: auto;
+  font-size: clamp(2rem, 3.65vw, 3.25rem);
+  line-height: 1.22;
+  word-break: keep-all;
+}
+.project-body h2 {
+  line-height: 1.35;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.project-contents a { word-break: keep-all; }
+.cvnn-nav a[aria-current="location"] { color: var(--accent-strong); }
+.keep-together { white-space: nowrap; }
+.research-heading { margin-bottom: 1.2rem; }
+.research-title-en { max-inline-size: 58rem; }
+.research-abstract {
+  max-inline-size: 40rem;
+  margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+  text-align: left;
+}
+.research-abstract h2 {
+  margin: 0;
+  font: 650 1.35rem/1.4 var(--sans);
+}
+.research-abstract > p {
+  margin: .9rem 0 0;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.overview {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  overflow: hidden;
+  background: var(--canvas);
+}
+.figure-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .1rem 1rem;
+  padding: .75rem clamp(.9rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.figure-head h2 { margin: 0; font: 650 1.12rem/1.5 var(--sans); }
+.figure-head > span, .figure-note { color: var(--muted); font-size: .875rem; }
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.6vw, 1.35rem);
+  padding: .8rem clamp(.9rem, 2vw, 1.5rem) 0;
+}
+.sample { min-width: 0; margin: 0; }
+.sample-time {
+  display: block;
+  padding-bottom: .45rem;
+  color: var(--accent-strong);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.sample-readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .3rem .5rem;
+  margin: .55rem 0 .15rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+.sample-readout dt { color: var(--muted); font-size: .8125rem; }
+.sample-readout dd { margin: .08rem 0 0; color: var(--ink); font-weight: 650; white-space: nowrap; }
+.sample img, .evidence-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sample a, .evidence-figure a { display: block; cursor: zoom-in; }
+.sample img { aspect-ratio: 1; object-fit: contain; border-radius: .3rem; }
+.figure-note { margin: .8rem clamp(.9rem, 2vw, 1.5rem) 1rem; line-height: 1.55; }
+.plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.7rem, 1.6vw, 1.3rem);
+  margin-block: 1.5rem;
+}
+.evidence-figure {
+  margin: 0;
+  padding: clamp(.65rem, 1.5vw, 1.15rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: #fff;
+}
+.evidence-figure figcaption {
+  margin: .75rem .18rem .2rem;
+  color: var(--copy);
+  font-size: .91rem;
+  line-height: 1.55;
+}
+.evidence-figure figcaption strong { display: block; margin-bottom: .25rem; color: var(--ink); font-size: 1rem; }
+.table-wrap { max-width: 100%; overflow-x: auto; margin: .6rem 0; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+}
+.data-table caption { padding: .15rem 0 .6rem; text-align: left; color: var(--muted); font-size: .88rem; }
+.data-table th, .data-table td { padding: .65rem .8rem; text-align: right; border-bottom: 1px solid var(--line); }
+.data-table th:first-child { text-align: left; }
+.data-table thead { border-top: 1px solid var(--line); background: var(--paper); }
+.data-table th { font-weight: 600; }
+.data-table td { white-space: nowrap; }
+.cvnn-details > .detail-note { color: var(--muted); font-size: .88rem; }
+.cvnn-details > p { max-inline-size: 52rem; }
+.process-grid, .thermal-observations { display: grid; gap: 1rem; margin: 1.5rem 0; }
+.process-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.thermal-observations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.process-grid > div, .thermal-observations > div { border-top: 2px solid #d4b499; padding-top: .7rem; }
+.process-grid dt, .thermal-observations dt { color: var(--accent-strong); font-weight: 650; }
+.process-grid dd, .thermal-observations dd { margin: .3rem 0 0; color: var(--ink); }
+.wide-figure { margin: .65rem 0 1rem; }
+.rates { margin-block: 1.35rem; }
+.scope-note { margin: 1.2rem 0 0; color: var(--copy); }
+.scope-note strong { color: var(--accent-strong); margin-inline-end: .35em; }
+dialog {
+  width: fit-content;
+  max-width: min(94vw, 72rem);
+  max-height: 94vh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1.5rem 6rem #24190d48;
+}
+dialog::backdrop { background: #211a14b8; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 .6rem; }
+.dialog-head h2 { margin: 0; font-size: .96rem; font-weight: 600; }
+.dialog-head button {
+  padding: .35rem .8rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  color: var(--accent-strong);
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+dialog img { display: block; max-width: 100%; max-height: 75vh; max-height: 75dvh; width: auto; height: auto; margin: auto; object-fit: contain; }
+@media (min-width: 1100px) {
+  .cvnn-contents-list a { font-size: .88rem; }
+}
+@media (max-width: 700px) {
+  .plots { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .research-hero .research-heading h1 { font-size: clamp(1.75rem, 6.7vw, 2.25rem); line-height: 1.22; }
+  .research-hero { padding-top: 1.7rem; }
+  .figure-head { display: block; }
+  .sample-grid { gap: clamp(.25rem, 1.6vw, .6rem); padding: .55rem .5rem 0; }
+  .sample-readout { grid-template-columns: 1fr; }
+  .sample-readout dd { font-size: .91rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .38rem; }
+}
+@media (max-width: 440px) {
+  .thermal-observations { grid-template-columns: 1fr; }
+  .cvnn-nav { gap: 1rem; }
+  .cvnn-contents-list a { font-size: .82rem; }
+}
+@media print {
+  .cvnn-header, .cvnn-footer, .project-contents, dialog { display: none !important; }
+  .reading-layout { display: block; }
+  .project-body { width: 100%; position: static; }
+  .cvnn-section { padding-block: 1.5rem; }
+}

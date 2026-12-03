@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="이태성의 학부 연구 프로젝트. 새소리 FFT와 MNIST를 활용한 복소수 신경망(CVNN)과 실수 신경망(RVNN)의 학습 특성 비교.">
+  <title>복소수를 활용한 인공지능 신경망의 특성과 활용 가능성 | 이태성</title>
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="research-hero.css">
+  <link rel="stylesheet" href="overview-figure.css">
+  <link rel="stylesheet" href="curve-reveal.css">
+  <script src="project-motion.js" defer></script>
+  <script src="overview-figure.js" defer></script>
+  <script src="curve-reveal.js" defer></script>
+</head>
+<body>
+  <header class="cvnn-header">
+    <div class="cvnn-shell cvnn-header-inner">
+      <a class="cvnn-home-link" href="../../index.html#projects">← 이태성</a>
+      <nav class="cvnn-nav" aria-label="빠른 이동">
+        <a href="#contents">목차</a>
+        <a href="#activations">주요 결과</a>
+        <a href="#contribution">기여</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cvnn-hero research-hero" aria-labelledby="cvnn-project-title">
+      <div class="cvnn-shell research-hero-inner">
+        <header class="research-heading">
+          <h1 id="cvnn-project-title">복소수를 활용한 인공지능 신경망의 특성과 활용 가능성</h1>
+          <p lang="en" class="research-title-en" id="cvnn-english-title">Characteristics and Potential Applications of Complex-Valued Neural Networks</p>
+          <p class="research-context" id="research-context"><strong>2023 학부 연구</strong> <span>동국대학교 이과대학 재학생 연구 프로젝트 경진대회</span></p>
+          <p class="research-author" id="research-author"><span class="author-name"><strong>이태성</strong>(팀장)</span>, <span class="author-name">이상민</span>, <span class="author-name">이상훈</span>, <span class="author-name">최장우</span>, <span class="author-name">곽보근 교수(지도교수)</span></p>
+        </header>
+        <figure class="network-overview" data-network-overview aria-labelledby="network-overview-title">
+          <figcaption class="network-heading">
+            <strong id="network-overview-title" data-overview-label="title" lang="en">Overview</strong>
+          </figcaption>
+          <div class="network-drawing">
+            <svg class="network-overlay" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="network-fan-color">
+                  <stop stop-color="#dbab7a" stop-opacity=".50"/><stop offset="1" stop-color="#f0d2b3" stop-opacity=".34"/>
+                </linearGradient>
+                <linearGradient id="network-gather-color">
+                  <stop stop-color="#eed0af" stop-opacity=".40"/><stop offset="1" stop-color="#dfac79" stop-opacity=".60"/>
+                </linearGradient>
+              </defs>
+              <g class="network-ribbons">
+                <path data-wire="bird-in" fill="url(#network-fan-color)"/><path data-wire="bird-out" fill="url(#network-gather-color)"/>
+                <path data-wire="mnist-in" fill="url(#network-fan-color)"/><path data-wire="mnist-out" fill="url(#network-gather-color)"/>
+              </g>
+              <g class="network-fibres">
+                <g data-fibres="bird-in"><path data-fibre="0" pathLength="100"/><path data-fibre="1" pathLength="100"/><path data-fibre="2" pathLength="100"/></g>
+                <g data-fibres="bird-out"><path data-fibre="0" pathLength="100"/><path data-fibre="1" pathLength="100"/><path data-fibre="2" pathLength="100"/></g>
+                <g data-fibres="mnist-in"><path data-fibre="0" pathLength="100"/><path data-fibre="1" pathLength="100"/><path data-fibre="2" pathLength="100"/></g>
+                <g data-fibres="mnist-out"><path data-fibre="0" pathLength="100"/><path data-fibre="1" pathLength="100"/><path data-fibre="2" pathLength="100"/></g>
+              </g>
+              <g class="network-leaders"><path data-wire="hidden-bracket"/><path data-wire="hidden-leader"/><path data-wire="reverse-leader"/></g>
+              <path class="network-evidence-wave" data-evidence-signal pathLength="100"/>
+            </svg>
+            <div class="network-routes">
+              <div class="network-column-heads" aria-hidden="true">
+                <span data-overview-label="inputs-heading">과제별 입력</span>
+                <span data-overview-label="weights-heading">CVNN, RVNN 파라미터 수 동일(오차 0.01%)</span>
+                <span data-overview-label="outputs-heading">분류 과제와 학습 결과</span>
+              </div>
+              <section class="network-task" data-task="bird" aria-label="새소리 FFT 분류">
+                <div class="network-source">
+                  <img src="figures/overview-input-spectrum.webp" width="94" height="59" alt="보고서의 새소리 주파수 스펙트럼">
+                  <div><strong data-overview-label="bird-input">새소리 FFT</strong><span data-overview-label="bird-input-note">CVNN: 복소수 계수 500
+RVNN: 실수 계수 1000</span></div>
+                  <i class="network-port" data-source-port aria-hidden="true"></i>
+                </div>
+                <div class="network-model">
+                  <div class="network-layers" aria-hidden="true"><span data-overview-label="bird-layer-0">입력층</span><span data-overview-label="bird-layer-1">은닉층 1</span><span data-overview-label="bird-layer-2">은닉층 2</span><span data-overview-label="bird-layer-3">출력층</span></div>
+                  <svg class="network-graph" viewBox="0 0 400 76" role="img" aria-label="과제의 입력 벡터가 두 은닉층의 복소수 완전연결 가중치를 거쳐 클래스별 실수 점수로 전달된다. 원은 각 층 뉴런의 일부를 나타낸다.">
+                    <defs>
+                      <g id="network-bird-stage-0">
+                        <path pathLength="100" d="M18 11L140 11"/><path pathLength="100" d="M18 11L140 38"/><path pathLength="100" d="M18 11L140 65"/>
+                        <path pathLength="100" d="M18 38L140 11"/><path pathLength="100" d="M18 38L140 38"/><path pathLength="100" d="M18 38L140 65"/>
+                        <path pathLength="100" d="M18 65L140 11"/><path pathLength="100" d="M18 65L140 38"/><path pathLength="100" d="M18 65L140 65"/>
+                      </g>
+                      <g id="network-bird-stage-1">
+                        <path pathLength="100" d="M140 11L260 11"/><path pathLength="100" d="M140 11L260 38"/><path pathLength="100" d="M140 11L260 65"/>
+                        <path pathLength="100" d="M140 38L260 11"/><path pathLength="100" d="M140 38L260 38"/><path pathLength="100" d="M140 38L260 65"/>
+                        <path pathLength="100" d="M140 65L260 11"/><path pathLength="100" d="M140 65L260 38"/><path pathLength="100" d="M140 65L260 65"/>
+                      </g>
+                      <g id="network-bird-stage-2">
+                        <path pathLength="100" d="M260 11L382 11"/><path pathLength="100" d="M260 11L382 38"/><path pathLength="100" d="M260 11L382 65"/>
+                        <path pathLength="100" d="M260 38L382 11"/><path pathLength="100" d="M260 38L382 38"/><path pathLength="100" d="M260 38L382 65"/>
+                        <path pathLength="100" d="M260 65L382 11"/><path pathLength="100" d="M260 65L382 38"/><path pathLength="100" d="M260 65L382 65"/>
+                      </g>
+                    </defs>
+                    <g class="network-edges"><use href="#network-bird-stage-0"/><use href="#network-bird-stage-1"/><use href="#network-bird-stage-2"/></g>
+                    <g class="network-forward-waves"><use data-wave-stage="0" href="#network-bird-stage-0"/><use data-wave-stage="1" href="#network-bird-stage-1"/><use data-wave-stage="2" href="#network-bird-stage-2"/></g>
+                    <g class="network-nodes">
+                      <g data-neuron-layer="0"><circle cx="18" cy="11" r="5.1"/><circle cx="18" cy="38" r="5.1"/><circle cx="18" cy="65" r="5.1"/></g>
+                      <g data-neuron-layer="1" class="network-hidden-nodes"><circle cx="140" cy="11" r="5.1"/><circle cx="140" cy="38" r="5.1"/><circle cx="140" cy="65" r="5.1"/></g>
+                      <g data-neuron-layer="2" class="network-hidden-nodes"><circle cx="260" cy="11" r="5.1"/><circle cx="260" cy="38" r="5.1"/><circle cx="260" cy="65" r="5.1"/></g>
+                      <g data-neuron-layer="3"><circle cx="382" cy="11" r="5.1"/><circle cx="382" cy="38" r="5.1"/><circle cx="382" cy="65" r="5.1"/></g>
+                    </g>
+                  </svg>
+                </div>
+                <div class="network-result">
+                  <i class="network-port" data-result-port aria-hidden="true"></i>
+                  <strong data-overview-label="bird-result">새소리 종 분류</strong>
+                  <p data-overview-label="bird-finding">CVNN은 인식률이 일찍 상승했고 학습 후반의 반복 간 편차도 작았다.</p>
+                </div>
+              </section>
+              <section class="network-task" data-task="mnist" aria-label="MNIST 분류">
+                <div class="network-source">
+                  <img src="figures/overview-input-digit.webp" width="42" height="51" alt="보고서의 MNIST 숫자 0 입력 예시">
+                  <div><strong data-overview-label="mnist-input">MNIST</strong><span data-overview-label="mnist-input-note">CVNN: 실수부 784 · 허수부&nbsp;0
+RVNN: 실수 784</span></div>
+                  <i class="network-port" data-source-port aria-hidden="true"></i>
+                </div>
+                <div class="network-model">
+                  <div class="network-layers" aria-hidden="true"><span data-overview-label="mnist-layer-0">입력층</span><span data-overview-label="mnist-layer-1">은닉층 1</span><span data-overview-label="mnist-layer-2">은닉층 2</span><span data-overview-label="mnist-layer-3">출력층</span></div>
+                  <svg class="network-graph" viewBox="0 0 400 76" role="img" aria-label="과제의 입력 벡터가 두 은닉층의 복소수 완전연결 가중치를 거쳐 클래스별 실수 점수로 전달된다. 원은 각 층 뉴런의 일부를 나타낸다.">
+                    <defs>
+                      <g id="network-mnist-stage-0">
+                        <path pathLength="100" d="M18 11L140 11"/><path pathLength="100" d="M18 11L140 38"/><path pathLength="100" d="M18 11L140 65"/>
+                        <path pathLength="100" d="M18 38L140 11"/><path pathLength="100" d="M18 38L140 38"/><path pathLength="100" d="M18 38L140 65"/>
+                        <path pathLength="100" d="M18 65L140 11"/><path pathLength="100" d="M18 65L140 38"/><path pathLength="100" d="M18 65L140 65"/>
+                      </g>
+                      <g id="network-mnist-stage-1">
+                        <path pathLength="100" d="M140 11L260 11"/><path pathLength="100" d="M140 11L260 38"/><path pathLength="100" d="M140 11L260 65"/>
+                        <path pathLength="100" d="M140 38L260 11"/><path pathLength="100" d="M140 38L260 38"/><path pathLength="100" d="M140 38L260 65"/>
+                        <path pathLength="100" d="M140 65L260 11"/><path pathLength="100" d="M140 65L260 38"/><path pathLength="100" d="M140 65L260 65"/>
+                      </g>
+                      <g id="network-mnist-stage-2">
+                        <path pathLength="100" d="M260 11L382 11"/><path pathLength="100" d="M260 11L382 38"/><path pathLength="100" d="M260 11L382 65"/>
+                        <path pathLength="100" d="M260 38L382 11"/><path pathLength="100" d="M260 38L382 38"/><path pathLength="100" d="M260 38L382 65"/>
+                        <path pathLength="100" d="M260 65L382 11"/><path pathLength="100" d="M260 65L382 38"/><path pathLength="100" d="M260 65L382 65"/>
+                      </g>
+                      <g id="network-mnist-query-projection"><path pathLength="100" d="M260 11L382 38"/><path pathLength="100" d="M260 38L382 38"/><path pathLength="100" d="M260 65L382 38"/></g>
+                    </defs>
+                    <g class="network-edges"><use href="#network-mnist-stage-0"/><use href="#network-mnist-stage-1"/><use href="#network-mnist-stage-2"/></g>
+                    <g class="network-forward-waves"><use data-wave-stage="0" href="#network-mnist-stage-0"/><use data-wave-stage="1" href="#network-mnist-stage-1"/><use data-wave-stage="2" href="#network-mnist-stage-2"/></g>
+                    <g class="network-reverse-waves"><use data-reverse-stage="0" href="#network-mnist-stage-0"/><use data-reverse-stage="1" href="#network-mnist-stage-1"/><use data-reverse-stage="2" href="#network-mnist-query-projection"/></g>
+                    <g class="network-nodes">
+                      <g data-neuron-layer="0"><circle cx="18" cy="11" r="5.1"/><circle cx="18" cy="38" r="5.1"/><circle cx="18" cy="65" r="5.1"/></g>
+                      <g data-neuron-layer="1" class="network-hidden-nodes"><circle cx="140" cy="11" r="5.1"/><circle cx="140" cy="38" r="5.1"/><circle cx="140" cy="65" r="5.1"/></g>
+                      <g data-neuron-layer="2" class="network-hidden-nodes"><circle cx="260" cy="11" r="5.1"/><circle cx="260" cy="38" r="5.1"/><circle cx="260" cy="65" r="5.1"/></g>
+                      <g data-neuron-layer="3"><circle cx="382" cy="11" r="5.1"/><circle cx="382" cy="38" r="5.1"/><circle cx="382" cy="65" r="5.1"/></g>
+                    </g>
+                  </svg>
+                </div>
+                <div class="network-result">
+                  <i class="network-port" data-result-port aria-hidden="true"></i>
+                  <strong data-overview-label="mnist-result">손글씨 숫자 분류</strong>
+                  <p data-overview-label="mnist-finding">CVNN과 RVNN의 학습 곡선은 비슷했다.</p>
+                </div>
+              </section>
+              <div class="network-return">
+                <span class="network-back-label"><span aria-hidden="true">←</span> <span data-overview-label="reverse-route">MNIST 역질의</span><i class="network-port" data-reverse-port aria-hidden="true"></i></span>
+              </div>
+            </div>
+            <div class="network-callouts">
+              <section class="network-types" aria-labelledby="network-types-title">
+                <i class="network-pin" data-type-pin aria-hidden="true"></i>
+                <h3 id="network-types-title" data-overview-label="activation-title">복소수 활성화 함수</h3>
+                <dl>
+                  <div>
+                    <dt data-overview-label="type-a">Type A · 성분별 활성화</dt>
+                    <dd><span class="network-equation" aria-label="실수부와 허수부에 같은 함수 f를 각각 적용"><i>f</i>(Re <i>z</i>) + <i>i f</i>(Im <i>z</i>)</span><span class="network-choice" data-overview-label="type-a-choice">Best case: sigmoid</span></dd>
+                  </div>
+                  <div>
+                    <dt data-overview-label="type-b">Type B · 위상 보존</dt>
+                    <dd><span class="network-equation" aria-label="원점 이외에서 가중합의 크기에 함수 f를 적용하고 위상을 보존"><i>f</i>(|<i>z</i>|) e<sup><i>i</i> arg <i>z</i></sup></span><span class="network-choice" data-overview-label="type-b-choice">Best case: tanh</span></dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="network-query" aria-labelledby="network-query-title">
+                <i class="network-pin" data-query-pin aria-hidden="true"></i>
+                <div class="network-query-copy">
+                  <h3 id="network-query-title" data-overview-label="reverse-title">선명한 역질의 결과</h3>
+                  <p data-overview-label="reverse-description">역질의 결과 이미지는 CVNN의 배경 노이즈가 적고, 획이 더 뚜렷하게 구분된다.</p>
+                </div>
+                <table class="network-query-grid" aria-label="보고서 그림 30과 31의 숫자 2와 5 역질의 이미지">
+                  <thead><tr><td></td><th scope="col">숫자 2</th><th scope="col">숫자 5</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">RVNN</th><td><img src="figures/overview-rvnn-2.webp" width="96" height="96" alt="RVNN 숫자 2"></td><td><img src="figures/overview-rvnn-5.webp" width="96" height="96" alt="RVNN 숫자 5"></td></tr>
+                    <tr><th scope="row">CVNN</th><td><img src="figures/overview-cvnn-2.webp" width="96" height="96" alt="CVNN 숫자 2"></td><td><img src="figures/overview-cvnn-5.webp" width="96" height="96" alt="CVNN 숫자 5"></td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+        </figure>
+        <div class="research-summary">
+          <p class="cvnn-deck" id="research-summary-birds">새소리 분류(복소수 데이터 다중클래스 분류)에서는 CVNN의 인식률이 실수 신경망보다 일찍 상승했고, 반복 시행 간 학습 후반 편차도 작았다.</p>
+          <p class="cvnn-deck" id="research-summary-digits">MNIST(실수 데이터 다중 클래스 분류)에서는 두 모델의 최고 설정이 비슷한 정확도를 보였지만, 활성화 함수 확장 방식에 따라 학습 양상이 달랐다.
+역질의 결과 CVNN이 배경의 노이즈가 적고 획이 더 뚜렷했다.</p>
+          <details class="research-abstract"><summary>Abstract</summary><p id="research-full-abstract">본 연구에서는 5종의 실수 활성화 함수를 복소수 영역으로 확장하는 2가지 기법을 체계적으로 비교하고, 각 유형(Type)별로 가장 효과적인 활성화 함수 및 학습 설정을 제안하였다. 이 설정을 적용한 복소수 신경망(CVNN)은 동일한 매개변수 조건의 실수 신경망(RVNN)과 비교했을 때, 복소수 데이터의 다중 클래스 분류에서 더 빠른 수렴 속도와 높은 학습 안정성을 보였다. 실수 데이터(MNIST) 분류에서는 두 모델의 최고 정확도와 전반적인 학습 양상이 대등한 수준으로 나타났으나, 학습된 표현을 역추적하는 MNIST 역질의(Back-query) 결과에서는 CVNN이 한층 더 명료한 특징을 도출하였다. 이러한 결과는 실제 음향 신호 분류에서 CVNN의 적용 가능성을 보여주는 동시에, 입력의 실수부·허수부 간 통계적 관계와 복소수 가중치 구조가 분류 성능에 미치는 영향을 구분하여 검증할 후속 연구의 방향을 제시한다.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <div class="reading-layout">
+      <nav class="cvnn-contents project-contents" id="contents" aria-labelledby="cvnn-contents-title">
+        <h2 id="cvnn-contents-title">목차</h2>
+        <ol class="cvnn-contents-list">
+          <li><a href="#activations"><span>Type별 활성화 함수</span><strong>Type A sigmoid, Type B tanh</strong></a></li>
+          <li><a href="#results"><span>새소리 분류</span><strong>CVNN의 초기 학습 우위</strong></a></li>
+          <li><a href="#mnist"><span>MNIST 분류</span><strong>CVNN과 RVNN의 최종 평균 정확도는 유사</strong></a></li>
+          <li><a href="#reverse-query"><span>역질의 · Reverse Query</span><strong>CVNN의 더 선명한 획과 배경 대비</strong></a></li>
+          <li><a href="#scope"><span>결론과 해석 범위</span><strong>새소리 다중 클래스 분류에서 가장 뚜렷한 CVNN의 이점</strong></a></li>
+          <li><a href="#contribution"><span>기여</span><strong>4인 연구팀 주도와 두 모델의 NumPy 구현</strong></a></li>
+        </ol>
+      </nav>
+      <article class="project-body" aria-label="프로젝트 본문">
+        <section class="cvnn-section cvnn-activations" id="activations" aria-labelledby="cvnn-activations-title">
+          <div class="cvnn-shell">
+            <div class="cvnn-activation-content">
+              <header data-cvnn-reveal>
+                <p class="cvnn-eyebrow">Type별 활성화 함수</p>
+                <h2 id="cvnn-activations-title">Type A sigmoid, Type B tanh</h2>
+                <p class="cvnn-intro">5개 활성화 함수를 2가지 Type으로 확장하여 비교한 MNIST 분류 과제에서, Type A는 sigmoid, Type B는 tanh에서 가장 높은 평균 분류 정확도와 안정성을 보였다.  sigmoid, tanh, 제곱근 기반 함수, ReLU, softmax를 검토했으며, 앞의 세 함수에 대한 두 Type의 반복 실험 결과는 아래와 같다.</p>
+              </header>
+
+              <details class="cvnn-details" id="activation-evidence">
+                <summary>활성화 함수별 학습 곡선 비교</summary>
+                <p>고정 학습률 0.001에서 100회 반복 학습한 결과, 유형(Type-A/B)이 성능에 미치는 영향은 활성화 함수에 따라 달랐으며, 특히 제곱근 기반 활성화 함수는 유형과 무관하게 가장 불안정한 학습 양상을 보였다. Sigmoid에서는 Type-A가 Type-B보다 평균 정확도가 높고(0.68 &gt; 0.52) 시행 간 편차도 좁았던 반면, Tanh에서는 두 유형이 모두 0.64에 수렴하여 유형 선택의 영향이 거의 나타나지 않았다. 이와 달리 제곱근 기반 활성화 함수는 두 유형 모두에서 시행 간 표준편차가 Sigmoid·Tanh보다 뚜렷하게 컸고, 그 크기 또한 epoch마다 크게 요동쳐 반복 시행 간 재현성이 가장 낮았다.</p>
+                <table class="cvnn-mnist-table cvnn-activation-table">
+                  <caption>활성화 함수별 평균 평가 정확도 · 100 epoch</caption>
+                  <thead>
+                    <tr><th scope="col">활성화 함수</th><th scope="col">CVNN Type A</th><th scope="col">CVNN Type B</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">sigmoid</th><td><strong>68%</strong></td><td>52%</td></tr>
+                    <tr><th scope="row">tanh</th><td>65%</td><td><strong>65%</strong></td></tr>
+                    <tr><th scope="row">square root</th><td>49%</td><td>55%</td></tr>
+                  </tbody>
+                </table>
+                <p>모든 곡선의 가로축은 학습 epoch, 세로축은 평가 정확도(0–1)다. 실선은 반복 실험의 평균이며 음영은 평균 ±1 표준편차와 최솟값–최댓값 범위를 나타낸다.</p>
+
+                <div class="cvnn-activation-group">
+                  <h3>Sigmoid</h3>
+                  <div class="cvnn-run-plots">
+                    <figure>
+                      <img src="figures/mnist-type-a-sigmoid.webp" data-curve-base="figures/mnist-type-a-sigmoid-axes.webp" width="900" height="574" loading="lazy" alt="Type A sigmoid의 MNIST 정확도는 학습 후반 약 0.68에 머물고 반복 간 변동 폭이 좁다.">
+                      <figcaption>Type A · 보고서 그림 19</figcaption>
+                    </figure>
+                    <figure>
+                      <img src="figures/mnist-type-b-sigmoid.webp" data-curve-base="figures/mnist-type-b-sigmoid-axes.webp" width="900" height="574" loading="lazy" alt="Type B sigmoid의 MNIST 정확도는 100 epoch에서 약 0.52다.">
+                      <figcaption>Type B · 보고서 그림 20</figcaption>
+                    </figure>
+                  </div>
+                </div>
+
+                <div class="cvnn-activation-group">
+                  <h3>Tanh</h3>
+                  <div class="cvnn-run-plots">
+                    <figure>
+                      <img src="figures/mnist-type-a-tanh.webp" data-curve-base="figures/mnist-type-a-tanh-axes.webp" width="900" height="574" loading="lazy" alt="Type A tanh의 MNIST 정확도는 100 epoch에서 약 0.65다.">
+                      <figcaption>Type A · 보고서 그림 21</figcaption>
+                    </figure>
+                    <figure>
+                      <img src="figures/mnist-type-b-tanh.webp" data-curve-base="figures/mnist-type-b-tanh-axes.webp" width="900" height="574" loading="lazy" alt="Type B tanh의 MNIST 정확도는 100 epoch에서 약 0.65다.">
+                      <figcaption>Type B · 보고서 그림 22</figcaption>
+                    </figure>
+                  </div>
+                </div>
+
+                <div class="cvnn-activation-group">
+                  <h3>Square root</h3>
+                  <div class="cvnn-run-plots">
+                    <figure>
+                      <img src="figures/mnist-type-a-square-root.webp" data-curve-base="figures/mnist-type-a-square-root-axes.webp" width="900" height="574" loading="lazy" alt="Type A square root의 MNIST 정확도는 학습 중 변동하며 100 epoch에서 약 0.49다.">
+                      <figcaption>Type A · 보고서 그림 23</figcaption>
+                    </figure>
+                    <figure>
+                      <img src="figures/mnist-type-b-square-root.webp" data-curve-base="figures/mnist-type-b-square-root-axes.webp" width="900" height="574" loading="lazy" alt="Type B square root의 MNIST 정확도는 학습 중 변동하며 100 epoch에서 약 0.55다.">
+                      <figcaption>Type B · 보고서 그림 24</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="cvnn-section cvnn-results" id="results" aria-labelledby="cvnn-results-title">
+          <div class="cvnn-shell">
+            <header data-cvnn-reveal>
+              <p class="cvnn-eyebrow">새소리 분류</p>
+              <h2 id="cvnn-results-title">CVNN의 초기 학습 우위</h2>
+              <p class="cvnn-intro">Test 데이터셋에서 CVNN Type-A는 약 38번째 에폭에 평균 인식률 90% 수준에 도달한 반면, RVNN은 학습 종료 시점인 100번째 에폭에 이르러 해당 수준에 근접하였다. 또한 학습 후반의 반복 실험 간 인식률 변동 폭은 CVNN에서 상대적으로 작게 나타났다.</p>
+            </header>
+
+            <div class="cvnn-evidence">
+              <figure class="cvnn-chart">
+                <div class="cvnn-chart-label">평균 인식률</div>
+                <img src="figures/bird-call-learning-curves.png" data-curve-base="figures/bird-call-learning-curves-axes.webp" width="1358" height="890" alt="파란색 CVNN 곡선은 약 38번째 에폭에 평균 인식률 90%에 도달하고, 초록색 RVNN 곡선은 100번째 에폭 무렵 그 수준에 근접한다.">
+                <div class="cvnn-axis-label">epoch</div>
+                <figcaption>보고서 그림 10 · 각 epoch의 값은 평가 녹음에서 새소리 종을 맞힌 비율을 반복 실험에 걸쳐 평균한 수치다.</figcaption>
+              </figure>
+
+              <div class="cvnn-figure-notes">
+                <h3>데이터 분할 및 모델 학습 설정</h3>
+                <p>5개 조류 종에서 종당 20개씩 총 100개의 녹음을 확보하였다. 각 반복 시행에서는 종별로 10개를 무작위 추출하여 학습 데이터셋을 구성하고, 나머지 10개를 평가 데이터셋으로 사용하였다. 데이터 분할은 시행마다 새로 수행하되, 동일 시행의 CVNN과 RVNN에는 같은 학습·평가 데이터 분할을 적용하여 두 모델의 성능을 비교하였다.</p>
+                <p>활성화 함수는 sigmoid, 학습률은 0.001, 학습 기간은 100 epoch로 두 모델 모두 같다.</p>
+              </div>
+            </div>
+
+            <details class="cvnn-details cvnn-method-details">
+              <summary>공통 비교 설계와 구현</summary>
+              <section class="cvnn-method" id="method" aria-labelledby="cvnn-method-title">
+                <p class="cvnn-eyebrow">실험 설계</p>
+                <h3 id="cvnn-method-title">입력 정보와 파라미터 수를 통제한 비교 설계</h3>
+                <p class="cvnn-intro">각 과제에서 CVNN과 RVNN에 같은 입력 정보를 주고, 독립 실수 파라미터 수를 비슷하게 맞췄다. 두 모델 모두 은닉층은 두 개다. 입력에는 MNIST의 실수 픽셀과 새소리의 복소수 FFT 계수를 사용했다.</p>
+
+                <ol class="cvnn-method-grid">
+                  <li>
+                    <h4>입력 데이터의 실수부와 허수부 보존</h4>
+                    <p>새소리 데이터에서 20 Hz–10 kHz 범위의 복소수 FFT 계수 500개를 골라 CVNN에는 복소수 값 그대로, RVNN에는 실수부 500개와 허수부 500개로 나눠 입력했다. 두 표현 모두 크기와 위상 정보를 보존한다.</p>
+                  </li>
+                  <li>
+                    <h4>모델 규모 통제와 NumPy 구현</h4>
+                    <p>모델의 크기가 실험 결과에 미치는 영향을 최소화하기 위해, 독립 실수 파라미터 수는 CVNN 105,088개, RVNN 105,077개로 0.01% 수준의 차이로 통제했다. 순전파·역전파와 가중치 갱신은 NumPy로 구현했으며, CVNN의 기울기 계산에는 Wirtinger 미분을 사용했다.</p>
+                  </li>
+                  <li>
+                    <h4>2가지 타입의 활성화 함수 확장</h4>
+                    <p>Type A는 같은 실수 활성화 함수를 실수부와 허수부에 각각 적용하여 복소수로 확장하는 방식이다. Type B는 위상을 보존하며 크기에만 함수를 적용한다. MNIST 실험에서는 같은 함수를 어느 성분에 적용하느냐에 따라 학습 양상이 달라지는지 살폈다.</p>
+                  </li>
+                </ol>
+              </section>
+            </details>
+
+            <details class="cvnn-details">
+              <summary>학습 후반의 반복 간 변동 비교</summary>
+              <p>학습 후반의 인식률은 CVNN에서 더 좁은 범위에 모인다. 아래 그림에는 반복 실험의 평균과 평균 ±1 표준편차 범위, 최솟값과 최댓값을 함께 표시했다.</p>
+              <div class="cvnn-run-plots">
+                <figure>
+                  <img src="figures/bird-call-cvnn-spread.png" data-curve-base="figures/bird-call-cvnn-spread-axes.webp" width="635" height="422" loading="lazy" alt="CVNN Type A의 인식률과 반복 간 변동. 학습 후반에 음영 범위가 좁아진다.">
+                  <figcaption>CVNN Type A · 보고서 그림 11</figcaption>
+                </figure>
+                <figure>
+                  <img src="figures/bird-call-rvnn-spread.png" data-curve-base="figures/bird-call-rvnn-spread-axes.webp" width="635" height="422" loading="lazy" alt="RVNN의 인식률과 반복 간 변동. 학습 후반의 음영 범위가 CVNN보다 넓다.">
+                  <figcaption>RVNN · 보고서 그림 12</figcaption>
+                </figure>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="cvnn-section cvnn-mnist-section" id="mnist" aria-labelledby="cvnn-mnist-title">
+          <div class="cvnn-shell">
+            <header data-cvnn-reveal>
+              <p class="cvnn-eyebrow">MNIST 분류</p>
+              <h2 id="cvnn-mnist-title">CVNN과 RVNN의 최종 평균 정확도는 유사</h2>
+              <p class="cvnn-intro">100번째 epoch의 평균 평가 정확도는 CVNN Type-A의 Sigmoid 설정에서 68%, RVNN의 Sigmoid 설정에서 67%로 유사하게 나타났다. CVNN Type-B에서는 Tanh를 적용한 설정이 65%로 가장 높은 정확도를 기록하였다.</p>
+              <p class="cvnn-intro">MNIST 분류에서도 두 모델에 동일한 입력 정보를 제공하고 독립 실수 매개변수 수를 유사한 수준으로 통제하였다. CVNN에는 픽셀값을 복소수의 실수부로 입력하고 허수부를 0으로 설정하였으며, 은닉층 폭을 조정하여 두 모델의 독립 실수 매개변수 수 차이를 약 0.01%로 제한하였다.</p>
+            </header>
+
+            <div class="cvnn-evidence cvnn-mnist-evidence">
+              <figure class="cvnn-chart">
+                <div class="cvnn-chart-label">MNIST 평균 평가 정확도</div>
+                <img src="figures/mnist-learning-curves.png" data-curve-base="figures/mnist-learning-curves-axes.webp" width="1358" height="889" loading="lazy" alt="CVNN Type A sigmoid와 RVNN sigmoid는 학습 후반 평균 정확도가 비슷하다. CVNN Type B tanh가 그 뒤를 따르고, Type B square root는 더 낮고 변동이 크다.">
+                <div class="cvnn-axis-label">학습 epoch</div>
+                <figcaption id="mnist-models-caption">모델별 최적 활성화 함수</figcaption>
+              </figure>
+
+              <div class="cvnn-figure-notes cvnn-mnist-notes">
+                <table class="cvnn-mnist-table" aria-labelledby="mnist-models-caption">
+                  <thead>
+                    <tr><th scope="col">모델</th><th scope="col">활성화 함수 · 고정 학습률</th><th scope="col">평균 정확도</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">CVNN Type A</th><td>sigmoid · 0.001</td><td>68%</td></tr>
+                    <tr><th scope="row">RVNN</th><td>sigmoid · 0.01</td><td>67%</td></tr>
+                    <tr><th scope="row">CVNN Type B</th><td>tanh · 0.001</td><td>65%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cvnn-section cvnn-reverse-query" id="reverse-query" aria-labelledby="cvnn-reverse-title">
+          <div class="cvnn-shell">
+            <header data-cvnn-reveal>
+              <p class="cvnn-eyebrow">역질의 · Reverse Query</p>
+              <h2 id="cvnn-reverse-title">CVNN의 더 선명한 획과 배경 대비</h2>
+              <p class="cvnn-intro">역질의는 각 숫자의 출력값에서 출발해 학습된 가중치를 따라 입력 공간의 이미지를 구성하는 방식이다. CVNN의 역질의 결과 이미지의 배경이 RVNN에 비해 노이즈가 적은 것을 확인할 수 있다. 특히 RVNN의 결과에서는 명료하지 않았던 2,5가 눈에 띄게 개선되었다.</p>
+            </header>
+
+            <div class="cvnn-reverse-plots" data-cvnn-reveal>
+              <figure>
+                <figcaption><strong>RVNN 역질의</strong><span>보고서 그림 30</span></figcaption>
+                <img src="figures/reverse-query-rvnn.webp" width="1123" height="466" loading="lazy" alt="RVNN의 역질의 이미지. 위 줄은 숫자 0부터 4, 아래 줄은 5부터 9다.">
+              </figure>
+              <figure>
+                <figcaption><strong>CVNN 역질의</strong><span>보고서 그림 31</span></figcaption>
+                <img src="figures/reverse-query-cvnn.webp" width="1123" height="466" loading="lazy" alt="CVNN의 역질의 이미지. 같은 위치의 RVNN 결과와 비교해 숫자 2와 5에서 획과 배경이 더 뚜렷이 구분된다.">
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="cvnn-section cvnn-scope cvnn-reading-section" id="scope" aria-labelledby="cvnn-scope-title">
+          <div class="cvnn-shell" data-cvnn-reveal>
+            <header>
+              <p class="cvnn-eyebrow">결론과 해석 범위</p>
+              <h2 id="cvnn-scope-title">새소리 다중 클래스 분류에서 가장 뚜렷한 CVNN의 이점</h2>
+            </header>
+            <div class="cvnn-copy">
+              <p>동일한 입력 정보와 유사한 파라미터 수로 비교한 결과, 학습 양상은 데이터의 성격과 활성화 방식에 따라 달라졌다. 새소리 분류에서는 CVNN이 RVNN보다 빠른 인식률 상승과 작은 학습 후반부 변동 폭을 보였다. MNIST에서는 활성화 함수 확장 방식에 따라 모델의 안정성과 인식률에 차이가 나타났으며, 역질의 결과에서는 일부 숫자의 획과 배경 대비가 더욱 선명하게 도출되었다. 또한 Type A에서는 Sigmoid가, Type B에서는 Tanh가 가장 우수한 평균 인식률를 기록하였는데, 이는 S자형(S-shaped) 활성화 함수가 ReLU나 Softmax와 같은 형태의 함수보다 복소수 연산 환경에서 안정적으로 작동할 가능성을 보여준다. 이러한 결과는 CVNN이 복소수 데이터에서 RVNN에 비해 데이터의 고유 특성을 효과적으로 학습할 잠재력이 있음을 나타내며, 향후 신호처리 등의 분야로 확장·활용될 가능성을 시사한다.</p>
+              <p><strong>해석 범위는 각 평가 조건에 한정된다.</strong> 역질의 결과에 대한 구체적인 정량비교, 원인 분석에 대해서는 추가 통제 실험과 검증이 필요하다. 추가로 복소수 데이터셋에서 더 큰 효과를 보인 경향의 원인은 데이터셋을 실험 목적에 맞게 통제한 별도의 실험등을 통해 추가 검증해야한다.</p>
+              <p><strong>가중치 결합 구조의 효과를 확인하려면 별도 비교가 필요하다.</strong> 초기화와 활성화 조건을 맞추고 결합 구조만 바꾸면 그 영향을 더 직접적으로 검증할 수 있다. 후속 실험에서는 다른 새소리 녹음 분할로도 같은 경향이 나타나는지 살피고, MNIST에서는 설정 선정용과 최종 평가용 데이터를 분리할 수 있다.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cvnn-section cvnn-contribution cvnn-reading-section" id="contribution" aria-labelledby="cvnn-contribution-title">
+          <div class="cvnn-shell" data-cvnn-reveal>
+            <header>
+              <p class="cvnn-eyebrow">기여</p>
+              <h2 id="cvnn-contribution-title">4인 연구팀 주도와 두 모델의 NumPy 구현</h2>
+            </header>
+            <div class="cvnn-copy">
+              <p>‘전산물리학’ 수업 중 품은 '실수 신경망의 연산 과정이 복소수 데이터의 특성을 충분히 반영하는지'에 대한 의문을 연구로 발전시키기 위해 해당 과목의 교수님께 지도를 요청드리고, 4인 학부 연구팀을 꾸려 연구를 주도했다. 연구 과정에서 특히 MNIST CVNN 모델의 순전파와 가중치 갱신 알고리즘을 NumPy로 구현하는 등의 기여를 했으며, 이과대학 재학생 연구프로젝트 경진대회에 결과를 제출하고 발표를 담당했다. 해당 프로젝트는 장려상(3위)을 수상했다.</p>
+              <p class="cvnn-small">팀원 · <strong>이태성</strong>(팀장), 이상민, 이상훈, 최장우 · 지도교수 곽보근</p>
+              <p class="cvnn-small">실험과 그림과 데이터의 출처: 학부 연구프로젝트 결과보고서</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="cvnn-footer">
+    <div class="cvnn-shell cvnn-footer-inner">
+      <a class="cvnn-home-link" href="../../index.html#projects">← 전체 프로젝트</a>
+      <a href="#cvnn-project-title">맨 위로 ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
